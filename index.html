@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Kingshuk Mukherjee | Software Engineer</title>
+    <meta
+      name="description"
+      content="Kingshuk Mukherjee — software engineer building backend systems, distributed APIs and AI-driven knowledge products. Explore the 3D portfolio or play Packet Panic."
+    />
+    <meta name="theme-color" content="#f4f1e8" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <canvas id="scene" aria-hidden="true"></canvas>
+
+    <!-- Loader -->
+    <div id="loader" class="loader">
+      <div class="loader-card">
+        <div class="loader-title">KM<span>.</span></div>
+        <div class="loader-bar"><div id="loader-fill"></div></div>
+        <div class="loader-text">booting world…</div>
+      </div>
+    </div>
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <button class="brand" data-open="about" aria-label="About Kingshuk">KM</button>
+      <nav class="nav" aria-label="Sections">
+        <button data-open="about">about</button>
+        <button data-open="experience">experience</button>
+        <button data-open="projects">projects</button>
+        <button data-open="skills">skills</button>
+        <button data-open="contact">contact</button>
+        <button data-open="arcade" class="nav-arcade">▶ arcade</button>
+      </nav>
+      <button id="resume-toggle" class="resume-toggle" aria-pressed="false">resume view</button>
+    </header>
+
+    <!-- Intro card -->
+    <section id="intro" class="intro">
+      <div class="intro-kicker">● available</div>
+      <h1 class="intro-name">Kingshuk Mukherjee</h1>
+      <p class="intro-role">Software Engineer · backend · distributed systems · AI</p>
+      <p class="intro-help">
+        <span class="kbd">WASD</span> / <span class="kbd">↑↓←→</span> or <b>click / tap</b> the ground to walk.
+        Step onto a pad and press <span class="kbd">E</span>.
+      </p>
+      <div class="intro-actions">
+        <button id="intro-go" class="btn btn-primary">explore</button>
+        <button id="intro-resume" class="btn">just the resume</button>
+      </div>
+    </section>
+
+    <!-- Proximity prompt -->
+    <button id="prompt" class="prompt" hidden></button>
+
+    <!-- Controls hint -->
+    <div id="hint" class="hint">
+      <span class="kbd">WASD</span> move · <span class="kbd">click</span> walk · <span class="kbd">E</span> open ·
+      <span class="kbd">Esc</span> close
+    </div>
+
+    <!-- Content panel -->
+    <aside id="panel" class="panel" aria-hidden="true" role="dialog" aria-labelledby="panel-title">
+      <div class="panel-head">
+        <div class="panel-dots"><i></i><i></i><i></i></div>
+        <h2 id="panel-title"></h2>
+        <button id="panel-close" class="panel-close" aria-label="Close panel">✕</button>
+      </div>
+      <div id="panel-body" class="panel-body"></div>
+    </aside>
+
+    <!-- Game HUD -->
+    <div id="game-hud" class="game-hud" hidden>
+      <div class="hud-box"><small>score</small><b id="hud-score">0</b></div>
+      <div class="hud-box"><small>queue health</small><b id="hud-lives">♥♥♥</b></div>
+      <div class="hud-box"><small>best</small><b id="hud-best">0</b></div>
+      <button id="hud-quit" class="btn btn-small">quit</button>
+    </div>
+    <div id="game-toast" class="game-toast" hidden></div>
+
+    <!-- Game overlay (start / game over) -->
+    <div id="game-overlay" class="game-overlay" hidden>
+      <div class="game-card">
+        <div class="game-tag">ARCADE</div>
+        <h2 id="game-title">PACKET PANIC</h2>
+        <p id="game-text"></p>
+        <ul id="game-legend" class="game-legend">
+          <li><span class="sw sw-ok"></span> message — catch it before it hits the floor</li>
+          <li><span class="sw sw-gold"></span> golden commit — +5</li>
+          <li><span class="sw sw-bug"></span> bug — dodge it, it corrupts the queue</li>
+        </ul>
+        <div class="intro-actions">
+          <button id="game-start" class="btn btn-primary">start</button>
+          <button id="game-cancel" class="btn">back to world</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Plain resume (always in DOM: fast path, accessibility, SEO) -->
+    <main id="resume" class="resume" aria-label="Resume" hidden></main>
+
+    <noscript>
+      <p style="padding:24px;font-family:monospace">
+        This portfolio needs JavaScript for the 3D world. Contact: kingshukmukherjee2001@gmail.com
+      </p>
+    </noscript>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
